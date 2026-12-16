@@ -9,282 +9,296 @@
 <style>
   * { font-family: 'Cairo', sans-serif; box-sizing: border-box; }
   body {
-    background-color: #070709;
-    color: #f3f4f6;
+    background-color: #08080a;
+    color: #f4f4f5;
     overflow-x: hidden;
-    background-image: radial-gradient(circle at top, rgba(220, 38, 38, 0.14), transparent 55%);
   }
-  .red-glow { box-shadow: 0 0 25px rgba(220, 38, 38, 0.35); }
-  .red-text-glow { text-shadow: 0 0 18px rgba(239, 68, 68, 0.7); }
-  .card-dark {
-    background: linear-gradient(145deg, #121218 0%, #0b0b0e 100%);
-    border: 1px solid rgba(220, 38, 38, 0.28);
+  .card-clean {
+    background-color: #0f0f13;
+    border: 1px solid rgba(239, 68, 68, 0.22);
   }
   .nav-btn.active {
-    background: linear-gradient(90deg, #dc2626, #991b1b);
-    color: #fff;
-    box-shadow: 0 0 15px rgba(220, 38, 38, 0.5);
+    background-color: #dc2626;
+    color: #ffffff;
     border-color: #ef4444;
   }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: #0a0a0d; }
-  ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: #09090b; }
+  ::-webkit-scrollbar-thumb { background: #b91c1c; border-radius: 999px; }
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-<div id="introScreen" class="fixed inset-0 z-50 bg-[#050507] flex flex-col items-center justify-center p-6 transition-opacity duration-700">
-  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(220,38,38,0.18)_0%,transparent_70%)] pointer-events-none"></div>
-  <div class="relative z-10 text-center max-w-md w-full">
-    <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-red-600 to-black border-2 border-red-500 flex items-center justify-center red-glow">
-      <span class="text-4xl font-black text-white tracking-wider">JR</span>
-    </div>
-    <h1 class="text-4xl md:text-5xl font-black text-white mb-2 red-text-glow">JORDAN RP</h1>
-    <p class="text-red-500 font-bold text-lg mb-8">بوابة سيرفر جوردن آر بي الرسمية</p>
-
-    <div id="loaderBox" class="w-full">
-      <div class="flex justify-between items-center mb-2 text-sm font-bold">
-        <span class="text-gray-400">جاري تهيئة النظام...</span>
-        <span id="percentText" class="text-red-500 text-xl font-black">1%</span>
-      </div>
-      <div class="w-full h-3.5 bg-zinc-900 rounded-full overflow-hidden border border-red-900/50 p-0.5">
-        <div id="progressBar" class="h-full bg-gradient-to-l from-red-500 to-red-800 rounded-full transition-all duration-75" style="width: 1%;"></div>
-      </div>
+<!-- شاشة البداية -->
+<div id="introScreen" class="fixed inset-0 z-50 bg-[#070709] flex flex-col items-center justify-center p-6 transition-opacity duration-500">
+  <div class="text-center max-w-sm w-full space-y-6">
+    <div class="w-20 h-20 mx-auto rounded-2xl bg-red-950/70 border border-red-600/60 flex items-center justify-center">
+      <span class="text-3xl font-black text-red-500 tracking-wider">JR</span>
     </div>
 
-    <div id="enterActions" class="hidden flex-col sm:flex-row gap-3 justify-center mt-6">
-      <button onclick="enterPortal()" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-black text-lg red-glow transition transform hover:scale-105 cursor-pointer">
+    <div class="space-y-1.5">
+      <h1 class="text-3xl md:text-4xl font-black text-white">JORDAN RP</h1>
+      <p class="text-sm text-zinc-400 font-semibold">بوابة سيرفر جوردن آر بي الرسمية</p>
+    </div>
+
+    <div id="loaderBox" class="w-full space-y-2">
+      <div class="flex justify-between items-center text-xs font-bold text-zinc-400">
+        <span>جاري تحميل البوابة...</span>
+        <span id="percentText" class="text-red-500 text-sm font-black">1%</span>
+      </div>
+      <div class="w-full h-2.5 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+        <div id="progressBar" class="h-full bg-red-600 rounded-full transition-all duration-75" style="width: 1%;"></div>
+      </div>
+    </div>
+
+    <div id="enterActions" class="hidden flex-col sm:flex-row gap-3 justify-center pt-2">
+      <button onclick="enterPortal()" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm transition cursor-pointer">
         دخول البوابة
       </button>
-      <a href="https://discord.gg/XnB3UQgjY" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-red-600/50 text-white font-bold text-lg transition flex items-center justify-center gap-2">
-        <span>ديسكورد السيرفر</span>
+      <a href="https://discord.gg/XnB3UQgjY" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold text-sm transition flex items-center justify-center">
+        ديسكورد السيرفر
       </a>
     </div>
   </div>
 </div>
 
-<header class="sticky top-0 z-40 bg-[#09090c]/95 backdrop-blur-md border-b border-red-900/40">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+<!-- الشريط العلوي -->
+<header class="sticky top-0 z-40 bg-[#09090c]/95 backdrop-blur-md border-b border-zinc-800/90">
+  <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
     <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-black border border-red-500 flex items-center justify-center font-black text-white">JR</div>
+      <div class="w-10 h-10 rounded-xl bg-red-950/70 border border-red-600/50 flex items-center justify-center font-black text-red-500">JR</div>
       <div>
-        <h2 class="text-xl font-black text-white leading-none">JORDAN <span class="text-red-500">RP</span></h2>
-        <span class="text-xs text-gray-400">نظام التقديمات والإدارة</span>
+        <h2 class="text-lg font-black text-white leading-tight">JORDAN <span class="text-red-500">RP</span></h2>
+        <p class="text-xs text-zinc-400">نظام التقديمات والإدارة</p>
       </div>
     </div>
 
-    <nav class="flex flex-wrap items-center justify-center gap-2">
-      <button onclick="switchTab('home')" id="btn-home" class="nav-btn active px-3.5 py-2 rounded-lg text-sm font-bold border border-zinc-800 bg-zinc-900/80 hover:border-red-500 transition cursor-pointer">الرئيسية</button>
-      <button onclick="switchTab('staff')" id="btn-staff" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold border border-zinc-800 bg-zinc-900/80 hover:border-red-500 transition cursor-pointer">تقديم الإدارة</button>
-      <button onclick="switchTab('oversight')" id="btn-oversight" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold border border-zinc-800 bg-zinc-900/80 hover:border-red-500 transition cursor-pointer">تقديم الرقابة</button>
-      <button onclick="switchTab('rules')" id="btn-rules" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold border border-zinc-800 bg-zinc-900/80 hover:border-red-500 transition cursor-pointer">القوانين</button>
-      <button onclick="switchTab('admin')" id="btn-admin" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold border border-red-900/60 bg-red-950/30 text-red-400 hover:border-red-500 transition cursor-pointer">لوحة الإدارة</button>
+    <nav class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+      <button onclick="switchTab('home')" id="btn-home" class="nav-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-red-500/60 transition cursor-pointer">الرئيسية</button>
+      <button onclick="switchTab('staff')" id="btn-staff" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-red-500/60 transition cursor-pointer">تقديم الإدارة</button>
+      <button onclick="switchTab('oversight')" id="btn-oversight" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-red-500/60 transition cursor-pointer">تقديم الرقابة</button>
+      <button onclick="switchTab('rules')" id="btn-rules" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-red-500/60 transition cursor-pointer">القوانين</button>
+      <button onclick="switchTab('admin')" id="btn-admin" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-red-900/60 bg-red-950/30 text-red-400 hover:border-red-500 transition cursor-pointer">لوحة الإدارة</button>
     </nav>
   </div>
 </header>
 
+<!-- المحتوى الرئيسي -->
 <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
 
+  <!-- الرئيسية -->
   <section id="tab-home" class="space-y-6">
-    <div class="card-dark rounded-2xl p-8 text-center relative overflow-hidden">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(220,38,38,0.15)_0%,transparent_65%)] pointer-events-none"></div>
-      <span class="inline-block px-4 py-1 rounded-full bg-red-950/80 border border-red-600/40 text-red-400 text-xs font-bold mb-4">حالة التقديمات: مفتوحة الآن</span>
-      <h1 class="text-3xl md:text-5xl font-black text-white mb-4">مرحباً بك في <span class="text-red-500 red-text-glow">جوردن آر بي</span></h1>
-      <p class="text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">البوابة الرسمية للتقديم على طاقم الإدارة والرقابة في سيرفر JORDAN RP. اختر القسم المناسب واملأ بياناتك بدقة ليتم إرسال طلبك مباشرة إلى الإدارة العليا في الديسكورد.</p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <button onclick="switchTab('staff')" class="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black red-glow transition cursor-pointer">التقديم على الإدارة</button>
-        <button onclick="switchTab('oversight')" class="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-red-600/50 text-white font-bold transition cursor-pointer">التقديم على الرقابة</button>
-        <a href="https://discord.gg/XnB3UQgjY" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-black hover:bg-zinc-900 border border-zinc-700 text-gray-200 font-bold transition">دخول الديسكورد</a>
+    <div class="card-clean rounded-2xl p-6 sm:p-8 text-center space-y-4">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-red-950/70 border border-red-700/40 text-red-400 text-xs font-bold">
+        التقديمات مفتوحة
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white">
+        مرحباً بك في <span class="text-red-500">جوردن آر بي</span>
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+        البوابة الرسمية للتقديم على طاقم الإدارة والرقابة في سيرفر JORDAN RP. اختر القسم المناسب واملأ بياناتك ليتم إرسال طلبك مباشرة إلى الديسكورد.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button onclick="switchTab('staff')" class="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm transition cursor-pointer">التقديم على الإدارة</button>
+        <button onclick="switchTab('oversight')" class="px-5 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-bold text-sm transition cursor-pointer">التقديم على الرقابة</button>
+        <a href="https://discord.gg/XnB3UQgjY" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-zinc-950 hover:bg-zinc-900 border border-zinc-800 text-zinc-300 font-bold text-sm transition">دخول الديسكورد</a>
       </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="card-dark rounded-xl p-5">
-        <h3 class="text-lg font-black text-red-500 mb-2">العمر المطلوب</h3>
-        <p class="text-sm text-gray-300">يُقبل التقديم من عمر <span class="text-white font-bold">12 سنة فما فوق (12+)</span> مع الالتزام التام بالقوانين.</p>
+      <div class="card-clean rounded-2xl p-5 space-y-1.5">
+        <h3 class="text-sm font-black text-red-400">العمر المطلوب</h3>
+        <p class="text-sm text-zinc-300 leading-relaxed">يُقبل التقديم من عمر <span class="text-white font-bold">12 سنة فما فوق (12+)</span> مع الالتزام بالقوانين.</p>
       </div>
-      <div class="card-dark rounded-xl p-5">
-        <h3 class="text-lg font-black text-red-500 mb-2">ربط مباشر بالديسكورد</h3>
-        <p class="text-sm text-gray-300">بمجرد إرسال طلبك يصل فوراً إلى روم لوق الإدارة أو الرقابة للمراجعة والرد.</p>
+      <div class="card-clean rounded-2xl p-5 space-y-1.5">
+        <h3 class="text-sm font-black text-red-400">إرسال مباشر</h3>
+        <p class="text-sm text-zinc-300 leading-relaxed">يصل الطلب فوراً إلى روم اللوق المخصص في الديسكورد للمراجعة واتخاذ القرار.</p>
       </div>
-      <div class="card-dark rounded-xl p-5">
-        <h3 class="text-lg font-black text-red-500 mb-2">الشفافية والعدل</h3>
-        <p class="text-sm text-gray-300">يتم فرز جميع الطلبات من قبل الإدارة العليا وإعلان المقبولين في الروم المخصص.</p>
+      <div class="card-clean rounded-2xl p-5 space-y-1.5">
+        <h3 class="text-sm font-black text-red-400">آلية القبول</h3>
+        <p class="text-sm text-zinc-300 leading-relaxed">تُراجع الطلبات من الإدارة العليا ويُعلن المقبولون في الروم المخصص مرة واحدة.</p>
       </div>
     </div>
   </section>
 
+  <!-- تقديم الإدارة -->
   <section id="tab-staff" class="hidden">
-    <div class="card-dark rounded-2xl p-6 md:p-8 max-w-2xl mx-auto">
-      <div class="border-b border-red-900/40 pb-4 mb-6">
-        <h2 class="text-2xl font-black text-white">نموذج <span class="text-red-500">تقديم الإدارة</span></h2>
-        <p class="text-sm text-gray-400 mt-1">يرجى تعبئة جميع الحقول بمصداقية تامة (العمر 12+)</p>
+    <div class="card-clean rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto space-y-6">
+      <div class="border-b border-zinc-800 pb-4">
+        <h2 class="text-xl sm:text-2xl font-black text-white">نموذج <span class="text-red-500">تقديم الإدارة</span></h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">يرجى تعبئة جميع الحقول بدقة ومصداقية (العمر 12+)</p>
       </div>
       <form onsubmit="submitApplication(event, 'staff')" class="space-y-4">
         <div>
-          <label class="block text-sm font-bold text-gray-300 mb-1">الاسم الكامل / اسمك باللعبة</label>
-          <input type="text" id="staff-name" required placeholder="مثال: أحمد" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none">
+          <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">الاسم الكامل / اسمك باللعبة</label>
+          <input type="text" id="staff-name" required placeholder="مثال: أحمد" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-sm font-bold text-gray-300 mb-1">العمر (12 فما فوق)</label>
-            <input type="number" id="staff-age" min="12" max="60" required placeholder="12+" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none">
+            <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">العمر (12 فما فوق)</label>
+            <input type="number" id="staff-age" min="12" max="60" required placeholder="12+" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none">
           </div>
           <div>
-            <label class="block text-sm font-bold text-gray-300 mb-1">يوزر أو ID الديسكورد</label>
-            <input type="text" id="staff-discord" required placeholder="مثال: ahmed_jr أو 123456789012345678" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none" dir="ltr">
+            <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">يوزر أو ID الديسكورد</label>
+            <input type="text" id="staff-discord" required placeholder="مثال: ahmed_jr أو 123456789012345678" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none" dir="ltr">
           </div>
         </div>
         <div>
-          <label class="block text-sm font-bold text-gray-300 mb-1">مدة التفاعل اليومية</label>
-          <input type="text" id="staff-hours" required placeholder="مثال: 4 إلى 6 ساعات يومياً" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none">
+          <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">مدة التفاعل اليومية</label>
+          <input type="text" id="staff-hours" required placeholder="مثال: 4 إلى 6 ساعات يومياً" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none">
         </div>
         <div>
-          <label class="block text-sm font-bold text-gray-300 mb-1">خبراتك السابقة في الإدارة</label>
-          <textarea id="staff-exp" rows="3" required placeholder="اذكر السيرفرات والرتب التي عملت بها سابقاً..." class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none"></textarea>
+          <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">خبراتك السابقة في الإدارة</label>
+          <textarea id="staff-exp" rows="3" required placeholder="اذكر السيرفرات والرتب التي عملت بها سابقاً..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none"></textarea>
         </div>
         <div>
-          <label class="block text-sm font-bold text-gray-300 mb-1">لماذا تريد الانضمام لإدارة جوردن آر بي؟</label>
-          <textarea id="staff-reason" rows="3" required placeholder="اكتب السبب..." class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none"></textarea>
+          <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">لماذا تريد الانضمام لإدارة جوردن آر بي؟</label>
+          <textarea id="staff-reason" rows="3" required placeholder="اكتب السبب..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none"></textarea>
         </div>
-        <button type="submit" id="staff-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-black text-lg red-glow transition cursor-pointer">
+        <button type="submit" id="staff-submit-btn" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm transition cursor-pointer">
           إرسال طلب الإدارة
         </button>
       </form>
     </div>
   </section>
 
+  <!-- تقديم الرقابة -->
   <section id="tab-oversight" class="hidden">
-    <div class="card-dark rounded-2xl p-6 md:p-8 max-w-2xl mx-auto">
-      <div class="border-b border-red-900/40 pb-4 mb-6">
-        <h2 class="text-2xl font-black text-white">نموذج <span class="text-red-500">تقديم الرقابة</span></h2>
-        <p class="text-sm text-gray-400 mt-1">خاص بفريق الرقابة ومتابعة الالتزام داخل السيرفر (العمر 12+)</p>
+    <div class="card-clean rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto space-y-6">
+      <div class="border-b border-zinc-800 pb-4">
+        <h2 class="text-xl sm:text-2xl font-black text-white">نموذج <span class="text-red-500">تقديم الرقابة</span></h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">خاص بفريق الرقابة ومتابعة الالتزام داخل السيرفر (العمر 12+)</p>
       </div>
       <form onsubmit="submitApplication(event, 'oversight')" class="space-y-4">
         <div>
-          <label class="block text-sm font-bold text-gray-300 mb-1">الاسم الكامل / اسمك باللعبة</label>
-          <input type="text" id="over-name" required placeholder="مثال: خالد" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none">
+          <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">الاسم الكامل / اسمك باللعبة</label>
+          <input type="text" id="over-name" required placeholder="مثال: خالد" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-sm font-bold text-gray-300 mb-1">العمر (12 فما فوق)</label>
-            <input type="number" id="over-age" min="12" max="60" required placeholder="12+" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none">
+            <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">العمر (12 فما فوق)</label>
+            <input type="number" id="over-age" min="12" max="60" required placeholder="12+" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none">
           </div>
           <div>
-            <label class="block text-sm font-bold text-gray-300 mb-1">يوزر أو ID الديسكورد</label>
-            <input type="text" id="over-discord" required placeholder="مثال: khaled_rp أو 123456789012345678" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none" dir="ltr">
+            <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">يوزر أو ID الديسكورد</label>
+            <input type="text" id="over-discord" required placeholder="مثال: khaled_rp أو 123456789012345678" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none" dir="ltr">
           </div>
         </div>
         <div>
-          <label class="block text-sm font-bold text-gray-300 mb-1">مدة التفاعل اليومية</label>
-          <input type="text" id="over-hours" required placeholder="مثال: 5 ساعات يومياً" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none">
+          <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">مدة التفاعل اليومية</label>
+          <input type="text" id="over-hours" required placeholder="مثال: 5 ساعات يومياً" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none">
         </div>
         <div>
-          <label class="block text-sm font-bold text-gray-300 mb-1">خبرتك في قوانين الرول بلاي والرقابة</label>
-          <textarea id="over-exp" rows="3" required placeholder="اشرح خبرتك في كشف المخالفات والتعامل مع اللاعبين..." class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none"></textarea>
+          <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">خبرتك في قوانين الرول بلاي والرقابة</label>
+          <textarea id="over-exp" rows="3" required placeholder="اشرح خبرتك في كشف المخالفات والتعامل مع اللاعبين..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none"></textarea>
         </div>
         <div>
-          <label class="block text-sm font-bold text-gray-300 mb-1">كيف تتصرف إذا رأيت إداري أو لاعب يخالف القوانين؟</label>
-          <textarea id="over-reason" rows="3" required placeholder="اكتب تصرفك..." class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none"></textarea>
+          <label class="block text-xs sm:text-sm font-bold text-zinc-300 mb-1.5">كيف تتصرف إذا رأيت إداري أو لاعب يخالف القوانين؟</label>
+          <textarea id="over-reason" rows="3" required placeholder="اكتب تصرفك..." class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none"></textarea>
         </div>
-        <button type="submit" id="over-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-black text-lg red-glow transition cursor-pointer">
+        <button type="submit" id="over-submit-btn" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm transition cursor-pointer">
           إرسال طلب الرقابة
         </button>
       </form>
     </div>
   </section>
 
-  <!-- القوانين الموسعة والمنظمة -->
+  <!-- القوانين -->
   <section id="tab-rules" class="hidden">
-    <div class="card-dark rounded-2xl p-6 md:p-8 max-w-4xl mx-auto space-y-6">
-      <div class="border-b border-red-900/40 pb-4 flex flex-wrap items-center justify-between gap-2">
+    <div class="card-clean rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto space-y-6">
+      <div class="border-b border-zinc-800 pb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-2xl md:text-3xl font-black text-white">دستور وقوانين <span class="text-red-500">JORDAN RP</span></h2>
-          <p class="text-xs md:text-sm text-gray-400 mt-1">قوانين شاملة للطاقم الإداري والرقابي والمتقدمين داخل السيرفر</p>
+          <h2 class="text-xl sm:text-2xl font-black text-white">قوانين <span class="text-red-500">JORDAN RP</span></h2>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1">قوانين التقديم والعمل الإداري والرقابي داخل السيرفر</p>
         </div>
-        <span class="px-3 py-1 rounded-full bg-red-950/80 border border-red-700/40 text-red-400 text-xs font-bold">إلزامي لجميع الأعضاء</span>
+        <span class="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs font-bold">واجب الالتزام</span>
       </div>
 
-      <div class="space-y-3">
-        <h3 class="text-lg font-black text-red-400">أولاً: شروط القبول والتقديم</h3>
-        <ul class="space-y-2.5 text-gray-300 text-sm leading-relaxed">
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">01.</span> أن لا يقل عمر المتقدم عن <strong class="text-white">12 سنة</strong>، مع إظهار النضج والجدية في التعامل.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">02.</span> التواجد في سيرفر الديسكورد الرسمي وكتابة <strong class="text-white">يوزر أو ID الديسكورد</strong> بشكل صحيح ودقيق.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">03.</span> يمنع منعاً باتاً تكرار إرسال الطلب أكثر من مرة أو إرسال طلبات وهمية أو مزعجة.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">04.</span> يُمنع إزعاج الإدارة العليا في الخاص للمطالبة بالقبول أو الاستعجال في مراجعة الطلبات.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">05.</span> أن يكون سجل المتقدم نظيفاً من المخالفات الجسيمة أو العقوبات المتكررة داخل السيرفر.</li>
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-black text-red-400">شروط التقديم</h3>
+        <ul class="space-y-2 text-sm text-zinc-300 leading-relaxed">
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">1.</span> ألا يقل عمر المتقدم عن 12 سنة مع التحلي بالجدية والالتزام.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">2.</span> التواجد في سيرفر الديسكورد وكتابة يوزر أو ID الديسكورد بشكل صحيح.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">3.</span> يمنع تكرار إرسال الطلب أكثر من مرة أو إرسال طلبات غير جدية.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">4.</span> يمنع مراسلة الإدارة العليا في الخاص للاستعجال أو طلب القبول.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">5.</span> خلو سجل المتقدم من المخالفات الجسيمة المتكررة داخل السيرفر.</li>
         </ul>
       </div>
 
-      <div class="space-y-3">
-        <h3 class="text-lg font-black text-red-400">ثانياً: أخلاقيات الطاقم والحيادية</h3>
-        <ul class="space-y-2.5 text-gray-300 text-sm leading-relaxed">
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">06.</span> الالتزام التام بالاحترام واللباقة مع جميع اللاعبين والزملاء مهما كانت حدة الموقف.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">07.</span> الحيادية التامة في القضايا والشكاوى؛ يمنع التحيز للأصدقاء أو معاداة أي لاعب لأسباب شخصية.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">08.</span> عدم التقليل من شأن أي عضو أو استخدام ألفاظ جارحة أو استفزازية في الرومات أو الفويس.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">09.</span> تطبيق القوانين على الجميع سواسية دون استثناء أو محاباة.</li>
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-black text-red-400">التعامل والحيادية</h3>
+        <ul class="space-y-2 text-sm text-zinc-300 leading-relaxed">
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">6.</span> الالتزام بالاحترام واللباقة مع جميع اللاعبين والطاقم في كل الأوقات.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">7.</span> الحيادية الكاملة في الشكاوى والقرارات، ويمنع التحيز أو المجاملات.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">8.</span> تجنب الاستفزاز أو الألفاظ غير اللائقة في الرومات الكتابية أو الصوتية.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">9.</span> تطبيق القوانين على الجميع بعدالة دون استثناء.</li>
         </ul>
       </div>
 
-      <div class="space-y-3">
-        <h3 class="text-lg font-black text-red-400">ثالثاً: الصلاحيات، الرقابة، والانضباط</h3>
-        <ul class="space-y-2.5 text-gray-300 text-sm leading-relaxed">
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">10.</span> يُمنع استغلال الصلاحيات الإدارية أو الرقابية لمصلحة شخصية أو لمساعدة طرف ضد آخر في الرول بلاي.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">11.</span> عدم التدخل في سيناريوهات اللعب إلا عند الضرورة القصوى أو وجود مخالفة صريحة تستوجب التدخل.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">12.</span> توثيق الأدلة والمخالفات بدقة قبل اتخاذ أي إجراء أو رفع تقرير إلى الإدارة العليا.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">13.</span> الالتزام بمدة التفاعل اليومية المطلوبة وإبلاغ الإدارة مسبقاً في حال الغياب أو الانشغال.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">14.</span> احترام التسلسل الإداري وعدم تجاوز الصلاحيات أو إصدار قرارات خارج نطاق مهامك.</li>
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-black text-red-400">الصلاحيات والانضباط</h3>
+        <ul class="space-y-2 text-sm text-zinc-300 leading-relaxed">
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">10.</span> يمنع استخدام الصلاحيات الإدارية أو الرقابية لمصلحة شخصية أو لصالح طرف في سيناريو.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">11.</span> عدم مقاطعة السيناريوهات إلا عند وجود مخالفة واضحة تستدعي التدخل.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">12.</span> إرفاق الأدلة الواضحة عند رصد مخالفة أو رفع تقرير للإدارة العليا.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">13.</span> الالتزام بالتفاعل اليومي وإبلاغ الإدارة مسبقاً عند الغياب.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">14.</span> احترام التسلسل الإداري وعدم تجاوز الصلاحيات المحددة لرتبتك.</li>
         </ul>
       </div>
 
-      <div class="space-y-3">
-        <h3 class="text-lg font-black text-red-400">رابعاً: السرية، الأمان، والعقوبات</h3>
-        <ul class="space-y-2.5 text-gray-300 text-sm leading-relaxed">
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">15.</span> الحفاظ على سرية معلومات الطاقم والنقاشات الإدارية والرقابية الداخلية وعدم تسريبها خارج السيرفر.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">16.</span> مسؤولية حماية حسابك في الديسكورد كاملة تقع عليك؛ أي مخالفة تصدر من حسابك تُحاسب عليها.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">17.</span> مخالفة هذه القوانين قد تؤدي إلى التنبيه، سحب الرتبة، الإعفاء الفوري، أو الحظر حسب جسامة المخالفة.</li>
-          <li class="p-3.5 rounded-xl bg-black/60 border border-zinc-800"><span class="text-red-500 font-black ml-2">18.</span> للإدارة العليا الحق الكامل في تعديل أو إضافة أي بند من هذه القوانين متى دعت الحاجة لمصلحة السيرفر.</li>
+      <div class="space-y-2.5">
+        <h3 class="text-sm font-black text-red-400">السرية والعقوبات</h3>
+        <ul class="space-y-2 text-sm text-zinc-300 leading-relaxed">
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">15.</span> الحفاظ على سرية النقاشات والمعلومات الإدارية والرقابية وعدم نشرها.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">16.</span> مسؤولية حماية حساب الديسكورد تقع على صاحبه بالكامل.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">17.</span> مخالفة القوانين قد تؤدي للتنبيه أو سحب الرتبة أو الإعفاء حسب الحالة.</li>
+          <li class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/80"><span class="text-red-500 font-bold ml-2">18.</span> للإدارة العليا صلاحية تعديل أو تحديث هذه القوانين عند الحاجة.</li>
         </ul>
       </div>
     </div>
   </section>
 
+  <!-- لوحة الإدارة -->
   <section id="tab-admin" class="hidden">
-    <div id="adminLockScreen" class="card-dark rounded-2xl p-8 max-w-md mx-auto text-center">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-red-950/50 border border-red-600/50 flex items-center justify-center text-red-500 text-2xl font-black">🔒</div>
-      <h2 class="text-2xl font-black text-white mb-2">منطقة الإدارة العليا</h2>
-      <p class="text-sm text-gray-400 mb-6">أدخل رمز الدخول الخاص بالإدارة للمتابعة</p>
-      <input type="password" id="adminPassInput" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-center text-white text-lg tracking-widest outline-none mb-4">
-      <button onclick="unlockAdmin()" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black transition cursor-pointer">دخول اللوحة</button>
+    <div id="adminLockScreen" class="card-clean rounded-2xl p-8 max-w-md mx-auto text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-red-950/60 border border-red-700/50 flex items-center justify-center text-red-400 text-xl font-black">🔒</div>
+      <div class="space-y-1">
+        <h2 class="text-xl font-black text-white">منطقة الإدارة العليا</h2>
+        <p class="text-xs sm:text-sm text-zinc-400">أدخل رمز الدخول الخاص بالإدارة للمتابعة</p>
+      </div>
+      <input type="password" id="adminPassInput" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-center text-white text-base tracking-widest outline-none">
+      <button onclick="unlockAdmin()" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm transition cursor-pointer">دخول اللوحة</button>
     </div>
 
     <div id="adminDashboard" class="hidden space-y-6">
-      <div class="card-dark rounded-2xl p-6 border-red-600/50">
-        <h3 class="text-xl font-black text-white mb-1">إرسال إعلان <span class="text-red-500">قبول سريع</span> للديسكورد</h3>
-        <p class="text-xs text-gray-400 mb-4">اكتب اسم أو يوزر المقبول وكذلك ID الديسكورد (اختياري) ليتم منشنته وإرسال القبول مرة واحدة فقط</p>
+      <div class="card-clean rounded-2xl p-6 space-y-4">
+        <div>
+          <h3 class="text-lg font-black text-white">إرسال إعلان <span class="text-red-500">قبول</span></h3>
+          <p class="text-xs text-zinc-400 mt-0.5">اكتب اسم أو يوزر المقبول وID الديسكورد للمنشن (اختياري) — يُرسل مرة واحدة فقط</p>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <input type="text" id="quickAcceptUser" placeholder="اسم أو يوزر الشخص (مثال: @ahmed)" class="px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none">
-          <input type="text" id="quickAcceptId" placeholder="ID الديسكورد للمنشن (اختياري)" class="px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none" dir="ltr">
-          <select id="quickAcceptRole" class="px-4 py-3 rounded-xl bg-black border border-zinc-800 focus:border-red-500 text-white outline-none font-bold">
+          <input type="text" id="quickAcceptUser" placeholder="اسم أو يوزر المقبول (مثال: @ahmed)" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none">
+          <input type="text" id="quickAcceptId" placeholder="ID الديسكورد للمنشن (اختياري)" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none" dir="ltr">
+          <select id="quickAcceptRole" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-red-500 text-sm text-white outline-none font-bold">
             <option value="staff">قبول إدارة</option>
             <option value="oversight">قبول رقابة</option>
           </select>
-          <button id="quickAcceptBtn" onclick="sendQuickAccept()" class="py-3 px-6 rounded-xl bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-black red-glow transition cursor-pointer">
-            إرسال القبول الآن
+          <button id="quickAcceptBtn" onclick="sendQuickAccept()" class="py-3 px-5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm transition cursor-pointer">
+            إرسال القبول
           </button>
         </div>
       </div>
 
-      <div class="card-dark rounded-2xl p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-red-900/40 pb-4 mb-4">
+      <div class="card-clean rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
           <div>
-            <h3 class="text-xl font-black text-white">الطلبات المستلمة (<span id="appsCount" class="text-red-500">0</span>)</h3>
-            <p class="text-xs text-gray-400">عند الضغط على قبول أو رفض يتم إرسال إشعار مرة واحدة فقط للويب هوك في الديسكورد</p>
+            <h3 class="text-lg font-black text-white">الطلبات المستلمة (<span id="appsCount" class="text-red-500">0</span>)</h3>
+            <p class="text-xs text-zinc-400 mt-0.5">يُرسل القرار مرة واحدة فقط إلى الديسكورد مع منشن المتقدم</p>
           </div>
-          <button onclick="clearAllApps()" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-red-950 text-xs text-gray-400 hover:text-red-400 border border-zinc-800 transition cursor-pointer">مسح السجل المحلي</button>
+          <button onclick="clearAllApps()" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs text-zinc-400 hover:text-red-400 border border-zinc-800 transition cursor-pointer">مسح السجل المحلي</button>
         </div>
         <div id="applicationsList" class="space-y-4">
-          <p class="text-center text-gray-500 py-8">لا توجد طلبات مسجلة حالياً.</p>
+          <p class="text-center text-zinc-500 py-8 text-sm">لا توجد طلبات مسجلة حالياً.</p>
         </div>
       </div>
     </div>
@@ -292,7 +306,11 @@
 
 </main>
 
-<div id="toast" class="fixed bottom-5 left-5 z-50 hidden px-5 py-3.5 rounded-xl bg-zinc-900 border border-red-500 text-white font-bold shadow-2xl"></div>
+<footer class="border-t border-zinc-900 bg-[#060608] py-4 text-center text-xs text-zinc-500">
+  JORDAN RP • جميع الحقوق محفوظة © 2026
+</footer>
+
+<div id="toast" class="fixed bottom-5 left-5 z-50 hidden px-4 py-3 rounded-xl bg-zinc-900 border border-red-600/70 text-white text-xs sm:text-sm font-bold shadow-xl"></div>
 
 <script>
   const WEBHOOKS = {
@@ -323,7 +341,7 @@
         loaderBox.classList.add('hidden');
         enterActions.classList.remove('hidden');
         enterActions.classList.add('flex');
-      }, 300);
+      }, 250);
     } else {
       percentEl.textContent = currentPercent + "%";
       barEl.style.width = currentPercent + "%";
@@ -333,7 +351,7 @@
   function enterPortal() {
     const intro = document.getElementById('introScreen');
     intro.style.opacity = '0';
-    setTimeout(() => intro.classList.add('hidden'), 650);
+    setTimeout(() => intro.classList.add('hidden'), 500);
   }
 
   function showToast(msg) {
@@ -366,6 +384,30 @@
     }
     if (!raw) return "";
     return raw.startsWith("@") ? raw : `@${raw}`;
+  }
+
+  function buildAcceptPayload(roleName, isStaff, displayName, mentionText, extraLines = "") {
+    const title = isStaff ? "تم قبول — إدارة | JORDAN RP" : "تم قبول — رقابة | JORDAN RP";
+    const memberLine = mentionText ? `**العضو:** ${mentionText}` : `**العضو:** **${displayName}**`;
+    const bodyLines = [
+      `**الحالة:** تم قبول`,
+      `**القسم:** ${roleName}`,
+      memberLine,
+      extraLines
+    ].filter(Boolean).join("\n");
+
+    return {
+      username: "JORDAN RP • شؤون الطاقم",
+      content: mentionText ? `**تم قبول** • ${mentionText}` : `**تم قبول** • **${displayName}**`,
+      allowed_mentions: { parse: ["users"] },
+      embeds: [{
+        title: title,
+        description: bodyLines,
+        color: 14423100,
+        footer: { text: "JORDAN RP Administration" },
+        timestamp: new Date().toISOString()
+      }]
+    };
   }
 
   async function sendWebhook(url, payload) {
@@ -403,29 +445,29 @@
 
     inFlightActions.add(actionKey);
     btn.disabled = true;
-    btn.textContent = "جاري الإرسال للديسكورد...";
+    btn.textContent = "جاري الإرسال...";
 
     const isStaff = type === 'staff';
-    const title = isStaff ? "📋 تقديم إدارة جديد | JORDAN RP" : "🛡️ تقديم رقابة جديد | JORDAN RP";
+    const title = isStaff ? "تقديم إدارة جديد | JORDAN RP" : "تقديم رقابة جديد | JORDAN RP";
     const webhookUrl = isStaff ? WEBHOOKS.logStaff : WEBHOOKS.logOversight;
     const mentionTag = formatDiscordMention(discordUser);
 
     const payload = {
       username: "JORDAN RP • التقديمات",
-      content: mentionTag ? `📩 **تقديم جديد:** ${mentionTag}` : undefined,
+      content: mentionTag ? `**تقديم جديد:** ${mentionTag}` : undefined,
       allowed_mentions: { parse: ["users"] },
       embeds: [{
         title: title,
         color: 14423100,
         fields: [
-          { name: "👤 الاسم", value: name, inline: true },
-          { name: "🎂 العمر", value: String(age), inline: true },
-          { name: "💬 يوزر أو ID الديسكورد", value: `\`${discordUser}\``, inline: true },
-          { name: "⏰ التفاعل اليومي", value: hours, inline: false },
-          { name: "📌 الخبرات السابقة", value: exp, inline: false },
-          { name: "📝 إجابة السؤال", value: reason, inline: false }
+          { name: "الاسم", value: name, inline: true },
+          { name: "العمر", value: String(age), inline: true },
+          { name: "يوزر أو ID الديسكورد", value: `\`${discordUser}\``, inline: true },
+          { name: "التفاعل اليومي", value: hours, inline: false },
+          { name: "الخبرات السابقة", value: exp, inline: false },
+          { name: "السبب / الإجابة", value: reason, inline: false }
         ],
-        footer: { text: "JORDAN RP System • الحالة: بانتظار المراجعة" },
+        footer: { text: "JORDAN RP • بانتظار المراجعة" },
         timestamp: new Date().toISOString()
       }]
     };
@@ -451,7 +493,7 @@
     btn.disabled = false;
     btn.textContent = isStaff ? "إرسال طلب الإدارة" : "إرسال طلب الرقابة";
     inFlightActions.delete(actionKey);
-    showToast("تم إرسال طلبك بنجاح إلى إدارة جوردن آر بي!");
+    showToast("تم إرسال طلبك بنجاح.");
     switchTab('home');
   }
 
@@ -461,9 +503,9 @@
       document.getElementById('adminLockScreen').classList.add('hidden');
       document.getElementById('adminDashboard').classList.remove('hidden');
       renderApplications();
-      showToast("تم تسجيل الدخول للوحة الإدارة بنجاح");
+      showToast("تم الدخول للوحة الإدارة.");
     } else {
-      showToast("رمز الدخول غير صحيح!");
+      showToast("رمز الدخول غير صحيح.");
     }
   }
 
@@ -478,7 +520,7 @@
     const role = document.getElementById('quickAcceptRole').value;
 
     if (!user && !discordId) {
-      showToast("يرجى كتابة اسم أو يوزر أو ID المقبول أولاً");
+      showToast("اكتب اسم أو يوزر أو ID المقبول أولاً.");
       return;
     }
 
@@ -492,31 +534,19 @@
     const mentionText = formatDiscordMention(user, discordId);
     const displayName = user || mentionText;
 
-    const payload = {
-      username: "JORDAN RP • شؤون الطاقم",
-      content: `🎉 **تم قبول عضو جديد في ${roleName}!** ${mentionText}`.trim(),
-      allowed_mentions: { parse: ["users"] },
-      embeds: [{
-        title: isStaff ? "✅ إعلان قبول إدارة | JORDAN RP" : "✅ إعلان قبول رقابة | JORDAN RP",
-        description: `نبارك للأخ / **${displayName}** ${mentionText ? `(${mentionText})` : ""} قبوله في **${roleName}** بسيرفر جوردن آر بي.\nنتمنى له التوفيق في مهامه القادمة.`,
-        color: 14423100,
-        footer: { text: "JORDAN RP Administration" },
-        timestamp: new Date().toISOString()
-      }]
-    };
-
+    const payload = buildAcceptPayload(roleName, isStaff, displayName, mentionText);
     const ok = await sendWebhook(url, payload);
 
     quickAcceptLock = false;
     btn.disabled = false;
-    btn.textContent = "إرسال القبول الآن";
+    btn.textContent = "إرسال القبول";
 
     if (ok) {
       userInput.value = "";
       idInput.value = "";
-      showToast("تم إرسال إعلان القبول مرة واحدة إلى الديسكورد بنجاح!");
+      showToast("تم إرسال إعلان القبول مرة واحدة.");
     } else {
-      showToast("حدث خطأ أثناء الإرسال، تأكد من الاتصال أو رابط الويب هوك.");
+      showToast("تعذر الإرسال، تحقق من الاتصال أو الويب هوك.");
     }
   }
 
@@ -530,7 +560,7 @@
 
     const app = apps[idx];
     if (app.status === decision) {
-      showToast("تم تنفيذ هذا القرار مسبقاً لهذا الطلب.");
+      showToast("تم تنفيذ هذا القرار مسبقاً.");
       return;
     }
 
@@ -540,41 +570,32 @@
     renderApplications();
 
     const isStaff = app.type === 'staff';
-    const roleLabel = isStaff ? "الإدارة" : "الرقابة";
+    const roleLabel = isStaff ? "طاقم الإدارة" : "فريق الرقابة";
     const logUrl = isStaff ? WEBHOOKS.logStaff : WEBHOOKS.logOversight;
     const mentionTag = formatDiscordMention(app.discordUser);
 
     if (decision === 'accepted') {
       const acceptUrl = isStaff ? WEBHOOKS.acceptStaff : WEBHOOKS.acceptOversight;
-      await sendWebhook(acceptUrl, {
-        username: "JORDAN RP • شؤون الطاقم",
-        content: `🎉 **تم قبول عضو جديد في ${roleLabel}!** ${mentionTag}`.trim(),
-        allowed_mentions: { parse: ["users"] },
-        embeds: [{
-          title: `✅ تم قبول متقدم في ${roleLabel}`,
-          description: `**المتقدم:** ${app.name}\n**يوزر أو ID الديسكورد:** \`${app.discordUser}\` ${mentionTag ? `(${mentionTag})` : ""}\n**العمر:** ${app.age} سنة`,
-          color: 3066993,
-          timestamp: new Date().toISOString()
-        }]
-      });
+      const extraDetails = `**الاسم:** ${app.name}\n**العمر:** ${app.age} سنة\n**الديسكورد:** \`${app.discordUser}\``;
+      await sendWebhook(acceptUrl, buildAcceptPayload(roleLabel, isStaff, app.name, mentionTag, extraDetails));
       await sendWebhook(logUrl, {
         username: "JORDAN RP • لوق القرارات",
         allowed_mentions: { parse: ["users"] },
         embeds: [{
-          title: `🟢 قرار قبول (${roleLabel})`,
-          description: `تم قبول طلب **${app.name}** (\`${app.discordUser}\`) ${mentionTag}.`,
+          title: `تم قبول (${roleLabel})`,
+          description: `**الحالة:** تم قبول\n**القسم:** ${roleLabel}\n**المتقدم:** ${app.name} ${mentionTag ? `(${mentionTag})` : ""}\n**الديسكورد:** \`${app.discordUser}\``,
           color: 3066993,
           timestamp: new Date().toISOString()
         }]
       });
-      showToast("تم قبول الطلب وإرساله مرة واحدة لروم المقبولين واللوق!");
+      showToast("تم قبول الطلب وإرساله مرة واحدة.");
     } else {
       await sendWebhook(logUrl, {
         username: "JORDAN RP • لوق القرارات",
         allowed_mentions: { parse: ["users"] },
         embeds: [{
-          title: `🔴 قرار رفض (${roleLabel})`,
-          description: `تم رفض طلب **${app.name}** (\`${app.discordUser}\`) ${mentionTag}.`,
+          title: `مرفوض (${roleLabel})`,
+          description: `**الحالة:** مرفوض\n**القسم:** ${roleLabel}\n**المتقدم:** ${app.name} ${mentionTag ? `(${mentionTag})` : ""}\n**الديسكورد:** \`${app.discordUser}\``,
           color: 15158332,
           timestamp: new Date().toISOString()
         }]
@@ -591,45 +612,45 @@
     const container = document.getElementById('applicationsList');
 
     if (apps.length === 0) {
-      container.innerHTML = '<p class="text-center text-gray-500 py-8">لا توجد طلبات مسجلة حالياً.</p>';
+      container.innerHTML = '<p class="text-center text-zinc-500 py-8 text-sm">لا توجد طلبات مسجلة حالياً.</p>';
       return;
     }
 
     container.innerHTML = apps.map(app => {
       const badge = app.type === 'staff'
-        ? '<span class="px-2.5 py-0.5 rounded bg-red-950 text-red-400 border border-red-700/50 text-xs font-bold">إدارة</span>'
-        : '<span class="px-2.5 py-0.5 rounded bg-zinc-800 text-gray-200 border border-zinc-600 text-xs font-bold">رقابة</span>';
+        ? '<span class="px-2.5 py-0.5 rounded-lg bg-red-950 text-red-400 border border-red-800/50 text-xs font-bold">إدارة</span>'
+        : '<span class="px-2.5 py-0.5 rounded-lg bg-zinc-800 text-zinc-200 border border-zinc-700 text-xs font-bold">رقابة</span>';
 
-      let statusText = '<span class="text-yellow-400 text-xs font-bold">⏳ قيد المراجعة</span>';
-      if (app.status === 'accepted') statusText = '<span class="text-green-400 text-xs font-bold">✅ مقبول</span>';
-      if (app.status === 'rejected') statusText = '<span class="text-red-500 text-xs font-bold">❌ مرفوض</span>';
+      let statusText = '<span class="text-amber-400 text-xs font-bold">قيد المراجعة</span>';
+      if (app.status === 'accepted') statusText = '<span class="text-emerald-400 text-xs font-bold">تم قبول</span>';
+      if (app.status === 'rejected') statusText = '<span class="text-red-400 text-xs font-bold">مرفوض</span>';
 
       const isLocked = inFlightActions.has(`decision_${app.id}`);
 
       return `
-        <div class="p-4 rounded-xl bg-black/80 border border-zinc-800 space-y-3">
+        <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               ${badge}
-              <span class="font-black text-white text-lg">${app.name}</span>
-              <span class="text-xs text-gray-400">(${app.age} سنة)</span>
+              <span class="font-extrabold text-white text-base">${app.name}</span>
+              <span class="text-xs text-zinc-400">(${app.age} سنة)</span>
             </div>
             <div class="flex items-center gap-3">
               ${statusText}
-              <span class="text-xs text-gray-500">${app.date}</span>
+              <span class="text-xs text-zinc-500">${app.date}</span>
             </div>
           </div>
-          <div class="text-sm text-gray-300 grid grid-cols-1 sm:grid-cols-2 gap-2 bg-zinc-950 p-3 rounded-lg border border-zinc-900">
-            <div><span class="text-gray-500">يوزر أو ID الديسكورد:</span> <span class="text-red-400 font-bold" dir="ltr">${app.discordUser}</span></div>
-            <div><span class="text-gray-500">التفاعل:</span> ${app.hours}</div>
-            <div class="sm:col-span-2"><span class="text-gray-500">الخبرة:</span> ${app.exp}</div>
-            <div class="sm:col-span-2"><span class="text-gray-500">السبب:</span> ${app.reason}</div>
+          <div class="text-sm text-zinc-300 grid grid-cols-1 sm:grid-cols-2 gap-2 bg-zinc-900/70 p-3 rounded-xl border border-zinc-800/80">
+            <div><span class="text-zinc-500">الديسكورد:</span> <span class="text-red-400 font-bold" dir="ltr">${app.discordUser}</span></div>
+            <div><span class="text-zinc-500">التفاعل:</span> ${app.hours}</div>
+            <div class="sm:col-span-2"><span class="text-zinc-500">الخبرة:</span> ${app.exp}</div>
+            <div class="sm:col-span-2"><span class="text-zinc-500">السبب:</span> ${app.reason}</div>
           </div>
           <div class="flex gap-2 pt-1">
-            <button ${isLocked || app.status === 'accepted' ? 'disabled' : ''} onclick="handleDecision(${app.id}, 'accepted')" class="flex-1 py-2 rounded-lg ${app.status === 'accepted' ? 'bg-green-900/50 text-green-300 cursor-not-allowed' : 'bg-green-700 hover:bg-green-600 text-white cursor-pointer'} font-bold text-sm transition">
-              ${app.status === 'accepted' ? 'تم القبول مسبقاً' : 'قبول وإرسال للديسكورد'}
+            <button ${isLocked || app.status === 'accepted' ? 'disabled' : ''} onclick="handleDecision(${app.id}, 'accepted')" class="flex-1 py-2.5 rounded-xl ${app.status === 'accepted' ? 'bg-emerald-950/60 text-emerald-400 cursor-not-allowed' : 'bg-emerald-700 hover:bg-emerald-600 text-white cursor-pointer'} font-bold text-xs sm:text-sm transition">
+              ${app.status === 'accepted' ? 'تم قبول مسبقاً' : 'قبول وإرسال للديسكورد'}
             </button>
-            <button ${isLocked || app.status === 'rejected' ? 'disabled' : ''} onclick="handleDecision(${app.id}, 'rejected')" class="flex-1 py-2 rounded-lg ${app.status === 'rejected' ? 'bg-red-950/50 text-red-400 cursor-not-allowed' : 'bg-red-800 hover:bg-red-700 text-white cursor-pointer'} font-bold text-sm transition">
+            <button ${isLocked || app.status === 'rejected' ? 'disabled' : ''} onclick="handleDecision(${app.id}, 'rejected')" class="flex-1 py-2.5 rounded-xl ${app.status === 'rejected' ? 'bg-red-950/60 text-red-400 cursor-not-allowed' : 'bg-red-800 hover:bg-red-700 text-white cursor-pointer'} font-bold text-xs sm:text-sm transition">
               ${app.status === 'rejected' ? 'مرفوض مسبقاً' : 'رفض'}
             </button>
           </div>
@@ -641,7 +662,7 @@
   function clearAllApps() {
     localStorage.removeItem('jrp_apps');
     renderApplications();
-    showToast("تم مسح السجل المحلي");
+    showToast("تم مسح السجل المحلي.");
   }
 </script>
 </body>
